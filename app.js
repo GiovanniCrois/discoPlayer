@@ -58,11 +58,11 @@ function buildDiscoBall() {
       squareTile.style.height = squareSize + 'px';
       squareTile.style.transformOrigin        = '0 0 0';
       squareTile.style.webkitTransformOrigin  = '0 0 0';
-      squareTile.style.transform       = `rotate(${i}rad) rotateY(${t}rad)`;
-      squareTile.style.webkitTransform = `rotate(${i}rad) rotateY(${t}rad)`;
+      squareTile.style.transform       = `rotateZ(${i}rad) rotateY(${t}rad)`;
+      squareTile.style.webkitTransform = `rotateZ(${i}rad) rotateX(${t}rad)`;
       squareTile.style.backgroundColor = randomColor();
       squareTile.style.backfaceVisibility = 'hidden';
-
+      squareTile.style.webkitBackfaceVisibility = 'hidden';
       // Animación de reflejo — delay aleatorio para que no parpadeen al mismo tiempo
       const delay = (randomNumber(0, 20) / 10) + 's';
       squareTile.style.animation             = 'reflect 2s linear infinite';
@@ -78,7 +78,7 @@ function buildDiscoBall() {
       square.style.transform =
         `translateX(${x}px) translateY(${y}px) translateZ(${z}px)`;
       square.style.webkitTransform =
-        `translateX(${x}px) translateY(${y}px) translateZ(${z}px)`;
+        `translateX(${x}px) translateY(${z}px) translateZ(${y}px)`;
       discoBall.appendChild(square);
     }
   }

@@ -1,79 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#080810">
-  <title>Disco Player</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+		<meta name="theme-color" content="#080810" />
+		<title>Disco Player</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<!-- Fondo: destellos de la bola -->
+		<canvas id="room-canvas"></canvas>
 
-  <!-- Fondo: destellos de la bola -->
-  <canvas id="room-canvas"></canvas>
+		<!-- Hilo del que cuelga la bola -->
+		<div id="string"></div>
 
-  <!-- Hilo del que cuelga la bola -->
-  <div id="string"></div>
+		<!-- Bola disco CSS 3D -->
+		<div id="ball-wrap">
+				<div id="ball-perspective">
+					<div id="discoBall"></div>
+				</div>
+			</div>
+		</div>
 
-  <!-- Bola disco CSS 3D -->
-  <div id="ball-wrap">
-    <div id="ball-perspective">
-      <div id="discoBall"></div>
-    </div>
-    <div id="glow-ring"></div>
-  </div>
+		<!-- Info de la canción -->
+		<div id="track-info">
+			<p id="track-title">—</p>
+			<p id="track-artist">—</p>
+		</div>
 
-  <!-- Info de la canción -->
-  <div id="track-info">
-    <p id="track-title">—</p>
-    <p id="track-artist">—</p>
-  </div>
+		<!-- Barra de progreso -->
+		<div id="progress-wrap">
+			<span id="time-cur">0:00</span>
+			<div id="progress-bar" role="slider" aria-label="Progreso">
+				<div id="progress-fill"></div>
+			</div>
+			<span id="time-dur">0:00</span>
+		</div>
 
-  <!-- Barra de progreso -->
-  <div id="progress-wrap">
-    <span id="time-cur">0:00</span>
-    <div id="progress-bar" role="slider" aria-label="Progreso">
-      <div id="progress-fill"></div>
-    </div>
-    <span id="time-dur">0:00</span>
-  </div>
+		<!-- Controles -->
+		<div id="controls">
+			<button class="ctrl-btn" id="btn-prev" aria-label="Anterior">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<polygon points="19 20 9 12 19 4 19 20" />
+					<line x1="5" y1="19" x2="5" y2="5" />
+				</svg>
+			</button>
 
-  <!-- Controles -->
-  <div id="controls">
-    <button class="ctrl-btn" id="btn-prev" aria-label="Anterior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>
-      </svg>
-    </button>
+			<button id="btn-play" aria-label="Reproducir">
+				<svg id="icon-play" viewBox="0 0 24 24" fill="currentColor">
+					<polygon points="5 3 19 12 5 21 5 3" />
+				</svg>
+				<svg
+					id="icon-pause"
+					viewBox="0 0 24 24"
+					fill="currentColor"
+					style="display: none"
+				>
+					<rect x="6" y="4" width="4" height="16" />
+					<rect x="14" y="4" width="4" height="16" />
+				</svg>
+			</button>
 
-    <button id="btn-play" aria-label="Reproducir">
-      <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor">
-        <polygon points="5 3 19 12 5 21 5 3"/>
-      </svg>
-      <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none">
-        <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
-      </svg>
-    </button>
+			<button class="ctrl-btn" id="btn-next" aria-label="Siguiente">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<polygon points="5 4 15 12 5 20 5 4" />
+					<line x1="19" y1="5" x2="19" y2="19" />
+				</svg>
+			</button>
+		</div>
 
-    <button class="ctrl-btn" id="btn-next" aria-label="Siguiente">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
-      </svg>
-    </button>
-  </div>
+		<!-- Volumen -->
+		<div id="volume-row">
+			<svg
+				class="vol-icon"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+				<path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+				<path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+			</svg>
+			<input
+				type="range"
+				id="vol-slider"
+				min="0"
+				max="100"
+				value="80"
+				aria-label="Volumen"
+			/>
+		</div>
 
-  <!-- Volumen -->
-  <div id="volume-row">
-    <svg class="vol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-    </svg>
-    <input type="range" id="vol-slider" min="0" max="100" value="80" aria-label="Volumen">
-  </div>
+		<audio id="audio" preload="auto" crossorigin="anonymous"></audio>
 
-  <audio id="audio" preload="auto" crossorigin="anonymous"></audio>
-
-  <script src="app.js"></script>
-</body>
+		<script src="app.js"></script>
+	</body>
 </html>

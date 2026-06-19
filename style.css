@@ -1,0 +1,289 @@
+/* ─── Reset & base ──────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg:        #080810;
+  --surface:   rgba(255,255,255,0.06);
+  --border:    rgba(255,255,255,0.10);
+  --text-hi:   #ffffff;
+  --text-mid:  rgba(255,255,255,0.55);
+  --text-lo:   rgba(255,255,255,0.28);
+  --accent:    #ffffff;
+  --ball-size: clamp(160px, 50vw, 240px);
+  --play-size: clamp(64px, 18vw, 80px);
+  --ctrl-size: clamp(44px, 12vw, 54px);
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text-hi);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Canvas de fondo (destellos) ───────────────────── */
+#room-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Layout principal ───────────────────────────────── */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 24px env(safe-area-inset-bottom, 24px);
+}
+
+/* ─── Hilo ───────────────────────────────────────────── */
+#string {
+  width: 1.5px;
+  height: clamp(32px, 6vh, 56px);
+  background: linear-gradient(to bottom, rgba(255,255,255,0.3), rgba(255,255,255,0.04));
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+/* ─── Contenedor de la bola ──────────────────────────── */
+#ball-wrap {
+  position: relative;
+  width: var(--ball-size);
+  height: var(--ball-size);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+/* Perspectiva CSS 3D — aquí vive la magia */
+#ball-perspective {
+  width: 100%;
+  height: 100%;
+  perspective: 400px;
+  perspective-origin: 50% 50%;
+}
+
+/* El contenedor que rota (JS controla su transform) */
+#discoBall {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+/* Cada espejo individual */
+.square {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.square > div {
+  position: absolute;
+  border-radius: 1px;
+  box-shadow: 0 0 2px rgba(255,255,255,0.15);
+}
+
+/* Animación de reflejo de cada espejo */
+@keyframes reflect {
+  0%   { filter: brightness(0.4); }
+  40%  { filter: brightness(1.8) saturate(1.4); }
+  60%  { filter: brightness(0.3); }
+  100% { filter: brightness(0.4); }
+}
+
+/* ─── Glow ring alrededor de la bola ─────────────────── */
+#glow-ring {
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+#glow-ring.active { opacity: 1; }
+
+/* ─── Info de canción ────────────────────────────────── */
+#track-info {
+  z-index: 1;
+  text-align: center;
+  margin-top: clamp(16px, 4vh, 28px);
+  padding: 0 8px;
+  flex-shrink: 0;
+}
+
+#track-title {
+  font-size: clamp(16px, 4.5vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-hi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80vw;
+}
+
+#track-artist {
+  font-size: clamp(12px, 3.2vw, 14px);
+  color: var(--text-mid);
+  margin-top: 4px;
+  letter-spacing: 0.03em;
+}
+
+/* ─── Barra de progreso ──────────────────────────────── */
+#progress-wrap {
+  z-index: 1;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(14px, 3.5vh, 24px);
+  flex-shrink: 0;
+}
+
+#progress-bar {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  touch-action: none;
+}
+
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+#time-cur, #time-dur {
+  font-size: 11px;
+  color: var(--text-lo);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  min-width: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ─── Controles ──────────────────────────────────────── */
+#controls {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 7vw, 36px);
+  margin-top: clamp(16px, 4vh, 28px);
+  flex-shrink: 0;
+}
+
+.ctrl-btn {
+  width: var(--ctrl-size);
+  height: var(--ctrl-size);
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-mid);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background 0.2s, transform 0.1s;
+}
+
+.ctrl-btn svg { width: 20px; height: 20px; }
+.ctrl-btn:active {
+  transform: scale(0.92);
+  background: rgba(255,255,255,0.12);
+  color: var(--text-hi);
+}
+
+#btn-play {
+  width: var(--play-size);
+  height: var(--play-size);
+  border-radius: 50%;
+  background: var(--text-hi);
+  border: none;
+  color: var(--bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, box-shadow 0.3s;
+}
+
+#btn-play svg { width: clamp(22px, 6vw, 28px); height: clamp(22px, 6vw, 28px); }
+#btn-play:active { transform: scale(0.93); }
+#btn-play.playing { box-shadow: 0 0 28px rgba(255,255,255,0.22); }
+
+/* ─── Volumen ─────────────────────────────────────────── */
+#volume-row {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(14px, 3.5vh, 24px);
+  width: 100%;
+  max-width: 300px;
+  flex-shrink: 0;
+}
+
+.vol-icon { width: 18px; height: 18px; color: var(--text-lo); flex-shrink: 0; }
+
+#vol-slider {
+  flex: 1;
+  height: 3px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+#vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+#vol-slider::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+}
+
+/* ─── Pantallas muy pequeñas (<360px alto) ───────────── */
+@media (max-height: 600px) {
+  #string        { height: 20px; }
+  #track-info    { margin-top: 10px; }
+  #progress-wrap { margin-top: 10px; }
+  #controls      { margin-top: 10px; }
+  #volume-row    { margin-top: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .square > div  { animation: none !important; }
+  #glow-ring     { transition: none; }
+  #progress-fill { transition: none; }
+}

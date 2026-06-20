@@ -1,14 +1,14 @@
 const PLAYLIST = [
-  { title: "SUPERESTRELLA", artist: "Aitana", src: "music/01.mp3" },
-  { title: "Tek It", artist: "Cafuné", src: "music/02.mp3" },
-  { title: "Take Me", artist: "Ian Asher", src: "music/03.mp3" },
-  { title: "Electric Love", artist: "BØRNS", src: "music/04.mp3" },
-  { title: "Linger", artist: "The Cranberries", src: "music/05.mp3" },
-  { title: "The Only Exception", artist: "Paramore", src: "music/06.mp3" },
-  { title: "Something About Us", artist: "Daft Punk", src: "music/07.mp3" },
-  { title: "8 Days A Week", artist: "The Beatles", src: "music/08.mp3" },
-  { title: "Melting", artist: "Cuco", src: "music/09.mp3" },
-  { title: "Happy Together", artist: "The Turtles", src: "music/10.mp3" },
+  { title: "SUPERESTRELLA", artist: "Aitana", src: "Music/01.mp3" },
+  { title: "Tek It", artist: "Cafuné", src: "Music/02.mp3" },
+  { title: "Take Me", artist: "Ian Asher", src: "Music/03.mp3" },
+  { title: "Electric Love", artist: "BØRNS", src: "Music/04.mp3" },
+  { title: "Linger", artist: "The Cranberries", src: "Music/05.mp3" },
+  { title: "The Only Exception", artist: "Paramore", src: "Music/06.mp3" },
+  { title: "Something About Us", artist: "Daft Punk", src: "Music/07.mp3" },
+  { title: "8 Days A Week", artist: "The Beatles", src: "Music/08.mp3" },
+  { title: "Melting", artist: "Cuco", src: "Music/09.mp3" },
+  { title: "Happy Together", artist: "The Turtles", src: "Music/10.mp3" },
 ];
 
 /* ══════════════════════════════════════════════════════
